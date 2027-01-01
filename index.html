@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ThZeFoy Team — Cổng Nhận Key VIP</title>
+<meta name="description" content="Cổng xác thực vượt link và nhận Key VIP chính thức của ThZeFoy Team.">
+<meta name="theme-color" content="#070B18">
+<style>
+:root {
+  --bg: #070B18;
+  --bg2: #0D1429;
+  --card: rgba(17, 25, 48, 0.74);
+  --card-solid: #111930;
+  --subtle: rgba(255, 255, 255, 0.06);
+  --stroke: rgba(255, 255, 255, 0.13);
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --accent: #38BDF8;
+  --accent2: #6366F1;
+  --green: #10B981;
+  --green2: #059669;
+  --gold: #F59E0B;
+  --gold2: #D97706;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --glow: 0 0 40px rgba(56, 189, 248, 0.22);
+}
+[data-theme="light"] {
+  --bg: #F1F5FB;
+  --bg2: #E2EAF6;
+  --card: rgba(255, 255, 255, 0.88);
+  --card-solid: #FFFFFF;
+  --subtle: rgba(15, 23, 42, 0.045);
+  --stroke: rgba(15, 23, 42, 0.10);
+  --text: #0F172A;
+  --muted: #475569;
+  --shadow: 0 18px 46px rgba(15, 23, 42, 0.10);
+  --glow: 0 0 36px rgba(37, 99, 235, 0.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Aurora animated backdrop */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  opacity: 0.42;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.orb.o1 { width: 320px; height: 320px; background: #2563EB; top: -90px; left: -80px; }
+.orb.o2 { width: 300px; height: 300px; background: #10B981; bottom: -100px; right: -70px; animation-delay: -5s; }
+.orb.o3 { width: 240px; height: 240px; background: #7C3AED; top: 42%; left: 55%; opacity: 0.28; animation-delay: -9s; }
+[data-theme="light"] .orb { opacity: 0.22; }
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(26px, -20px) scale(1.08); }
+  100% { transform: translate(-18px, 24px) scale(0.95); }
+}
+
+.wrap {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 32px;
+}
+
+/* Top bar */
+.topbar {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0EA5E9, #6366F1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
+  flex-shrink: 0;
+}
+.brand-logo svg { width: 26px; height: 26px; }
+.brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+.brand-text p { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+
+.theme-btn {
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  color: var(--text);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.theme-btn:active { transform: scale(0.94); }
+
+/* Main glass card */
+.card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 28px;
+  padding: 24px 20px 22px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--shadow), var(--glow);
+  animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.badge.vip {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+}
+[data-theme="light"] .badge.vip { color: #047857; background: #DCFCE7; border-color: #86EFAC; }
+.badge.bonus {
+  background: rgba(245, 158, 11, 0.16);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+[data-theme="light"] .badge.bonus { color: #B45309; background: #FEF3C7; border-color: #FDE68A; }
+.badge.step {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.40);
+}
+[data-theme="light"] .badge.step { color: #0369A1; background: #E0F2FE; border-color: #BAE6FD; }
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+}
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 6px;
+}
+
+/* Key Box */
+.key-box {
+  margin-top: 18px;
+  padding: 18px 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(56, 189, 248, 0.12));
+  border: 1.5px solid rgba(52, 211, 153, 0.48);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.key-box.bonus-mode {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(234, 88, 12, 0.10));
+  border-color: rgba(251, 191, 36, 0.55);
+}
+.key-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.key-value {
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #FFFFFF;
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+  text-shadow: 0 0 18px rgba(52, 211, 153, 0.4);
+}
+[data-theme="light"] .key-value { color: #0F172A; text-shadow: none; }
+
+/* Progress section (Step mode) */
+.progress-wrap {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--subtle);
+  border: 1px solid var(--stroke);
+}
+.prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.prog-step { font-size: 18px; font-weight: 800; }
+.prog-pct  { font-size: 13px; font-weight: 800; color: var(--accent); }
+.bar-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0EA5E9, #6366F1, #10B981);
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  justify-content: center;
+}
+.dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid var(--stroke);
+  background: var(--subtle);
+  color: var(--muted);
+}
+.dot.done {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #34D399;
+}
+[data-theme="light"] .dot.done { color: #047857; background: #DCFCE7; }
+.dot.next {
+  background: linear-gradient(135deg, #0EA5E9, #2563EB);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  animation: pulseDot 1.6s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 15px 16px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 0.14s ease, filter 0.16s ease, opacity 0.16s ease;
+  margin-top: 12px;
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+}
+.btn.blue {
+  background: linear-gradient(135deg, #0EA5E9, #2563EB);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+}
+.btn.gold {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35);
+}
+.btn.ghost {
+  background: var(--subtle);
+  color: var(--text);
+  border: 1px solid var(--stroke);
+  font-size: 13.5px;
+  padding: 12px 14px;
+}
+.btn.copied {
+  background: linear-gradient(135deg, #22C55E, #16A34A) !important;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.row-2 .btn { margin-top: 0; font-size: 13px; padding: 12px 10px; }
+
+/* Info / guide cards */
+.info-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--subtle);
+  border: 1px solid var(--stroke);
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+.info-item strong { color: var(--text); }
+.info-ic { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.pkg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.pkg-card {
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: var(--subtle);
+  border: 1px solid var(--stroke);
+}
+.pkg-card h3 { font-size: 14px; font-weight: 800; }
+.pkg-card p { font-size: 11.8px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+
+.footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  background: #0F172A;
+  color: #FFFFFF;
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 99;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Confetti canvas */
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="aurora">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+<canvas id="confetti"></canvas>
+<div id="toast" class="toast">✓ Đã sao chép!</div>
+
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="rgba(255,255,255,0.22)" stroke="#FFFFFF" stroke-width="1.8"/>
+          <path d="M10.5 12H21.5M16 12V22" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>ThZeFoy Team</h1>
+        <p>Cổng Xác Thực &amp; Nhận Key VIP</p>
+      </div>
+    </div>
+    <button id="themeBtn" class="theme-btn" type="button" onclick="toggleTheme()">☀ Sáng</button>
+  </header>
+
+  <!-- VIEW 1: NHẬN KEY THÀNH CÔNG -->
+  <section id="view-key" class="card hidden">
+    <div id="key-badge" class="badge vip">👑 Key VIP ThZeFoy Team</div>
+    <h2 id="key-title" class="title">Chúc mừng! Bạn đã nhận Key thành công</h2>
+    <p id="key-sub" class="sub">Chạm nút sao chép bên dưới hoặc bấm <strong>Mở App ThZeFoy Team</strong> để tự động điền Key và mở khoá toàn bộ tính năng.</p>
+
+    <div id="key-box" class="key-box">
+      <div class="key-label">MÃ KÍCH HOẠT CỦA BẠN</div>
+      <div id="key-value" class="key-value">VTH-XXXX-XXXX-XXXX</div>
+    </div>
+
+    <button id="btn-copy-key" class="btn primary" type="button" onclick="copyKey()">📋 SAO CHÉP MÃ KEY NGAY</button>
+    <a id="btn-open-app" class="btn blue" href="#">🚀 MỞ APP THZEFOY &amp; TỰ ĐIỀN KEY</a>
+
+    <div class="info-list">
+      <div class="info-item">
+        <span class="info-ic">✅</span>
+        <div><strong>Bước 1:</strong> Bấm <strong>Sao chép mã Key</strong> (hoặc bấm <strong>Mở App ThZeFoy</strong> để quay lại ứng dụng tự điền).</div>
+      </div>
+      <div class="info-item">
+        <span class="info-ic">🔓</span>
+        <div><strong>Bước 2:</strong> Dán vào ô kích hoạt Key / Cộng giờ <strong>+15h</strong> trong app để tự động mở toàn bộ tính năng XWorld &amp; công cụ!</div>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <a class="btn ghost" href="https://zalo.me/g/1tye8lhhshlzk7ee2ovy" target="_blank" rel="noopener">💬 Nhóm Zalo</a>
+      <button class="btn ghost" type="button" onclick="copyKey()">📄 Chép lại mã</button>
+    </div>
+  </section>
+
+  <!-- VIEW 2: CHUYỂN TIẾP BƯỚC VƯỢT LINK -->
+  <section id="view-step" class="card hidden">
+    <div class="badge step">🔗 Đang vượt chuỗi Link4M</div>
+    <h2 id="step-title" class="title">Hoàn thành lượt 1 / 10</h2>
+    <p id="step-sub" class="sub">Tuyệt vời! Bạn đã hoàn thành bước này. Bấm nút bên dưới để tiếp tục sang lượt tiếp theo — hoàn thành đủ chuỗi sẽ hiện ngay mã Key VIP.</p>
+
+    <div class="progress-wrap">
+      <div class="prog-head">
+        <span id="prog-step" class="prog-step">1 / 10 lượt</span>
+        <span id="prog-pct" class="prog-pct">10%</span>
+      </div>
+      <div class="bar-track"><div id="bar-fill" class="bar-fill"></div></div>
+      <div id="step-dots" class="dots"></div>
+    </div>
+
+    <a id="btn-next-link" class="btn blue" href="#" rel="noopener">🚀 TIẾP TỤC SANG LƯỢT TIẾP THEO</a>
+
+    <div class="info-list">
+      <div class="info-item">
+        <span class="info-ic">🛡️</span>
+        <div><strong>Lưu ý:</strong> Nếu Link4M yêu cầu xác minh Captcha hoặc tắt chặn quảng cáo, hãy hoàn tất xác minh rồi tiếp tục — <strong>không đóng tab</strong> để không mất tiến độ.</div>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <button class="btn ghost" type="button" onclick="copyNextLink()">📋 Chép link tiếp</button>
+      <a class="btn ghost" href="https://zalo.me/g/1tye8lhhshlzk7ee2ovy" target="_blank" rel="noopener">💬 Hỗ trợ Zalo</a>
+    </div>
+  </section>
+
+  <!-- VIEW 3: TRANG CHỦ MẶC ĐỊNH -->
+  <section id="view-home" class="card hidden">
+    <div class="badge vip">✨ Hệ Thống Key Chính Thức</div>
+    <h2 class="title">Cổng Xác Thực Key — ThZeFoy Team</h2>
+    <p class="sub">Trang hiển thị Key chính thức trên GitHub Pages, tốc độ tải tức thì và tự động liên kết với ứng dụng <strong>ThZeFoy Team</strong>.</p>
+
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <h3>👑 Key 24 Giờ</h3>
+        <p><strong>10 lần vượt link</strong> Link4M<br>Mở khoá toàn bộ XWorld, VTH, Tool AI &amp; Auto.</p>
+      </div>
+      <div class="pkg-card">
+        <h3>⚡ Cộng +15 Giờ</h3>
+        <p><strong>10 link / lần</strong> (+15h)<br>Tối đa <strong>3 lần/ngày</strong> (30 link) — cộng bất cứ lúc nào!</p>
+      </div>
+    </div>
+
+    <div class="info-list">
+      <div class="info-item">
+        <span class="info-ic">🚀</span>
+        <div>Hãy bấm <strong>Lấy Key 24h</strong> hoặc <strong>Cộng thêm +15h</strong> trực tiếp trong app <strong>ThZeFoy Team</strong> để tạo chuỗi link cá nhân cho thiết bị của bạn.</div>
+      </div>
+    </div>
+
+    <a class="btn blue" href="https://zalo.me/g/1tye8lhhshlzk7ee2ovy" target="_blank" rel="noopener">💬 Tham Gia Nhóm Zalo ThZeFoy Team</a>
+  </section>
+
+  <footer class="footer">
+    © ThZeFoy Team • Create By Kpă Thuyên • GitHub Pages VIP Portal
+  </footer>
+</main>
+
+<script>
+(function () {
+  // Theme init
+  var savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('tzf_key_theme') || 'dark'; } catch (e) {}
+  applyTheme(savedTheme);
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    var btn = document.getElementById('themeBtn');
+    if (btn) btn.textContent = (t === 'dark') ? '☀ Sáng' : '🌙 Tối';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#070B18' : '#F1F5FB');
+    try { localStorage.setItem('tzf_key_theme', t); } catch (e) {}
+  }
+  window.toggleTheme = function () {
+    var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  };
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text, onOk) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        if (onOk) onOk();
+      }).catch(function () { fallbackCopy(text, onOk); });
+    } else {
+      fallbackCopy(text, onOk);
+    }
+  }
+  function fallbackCopy(text, onOk) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (onOk) onOk();
+    } catch (e) {
+      showToast('Hãy nhấn giữ vào mã để sao chép');
+    }
+  }
+
+  // Parse URL params (supports ?Key=, ?key=, ?ma=, ?step=&total=&next=)
+  var params = new URLSearchParams(window.location.search);
+  var rawKey = (params.get('Key') || params.get('key') || params.get('ma') || '').trim();
+  var stepRaw = parseInt(params.get('step') || '0', 10);
+  var totalRaw = parseInt(params.get('total') || '0', 10);
+  var nextUrl = (params.get('next') || '').trim();
+
+  var activeKey = '';
+  var activeNextUrl = '';
+
+  window.copyKey = function () {
+    if (!activeKey) return;
+    copyText(activeKey, function () {
+      var b = document.getElementById('btn-copy-key');
+      if (b) {
+        b.classList.add('copied');
+        b.textContent = '✅ ĐÃ SAO CHÉP MÃ KEY!';
+        setTimeout(function () {
+          b.classList.remove('copied');
+          b.textContent = '📋 SAO CHÉP MÃ KEY NGAY';
+        }, 2200);
+      }
+      showToast('✅ Đã sao chép mã: ' + activeKey);
+    });
+  };
+
+  window.copyNextLink = function () {
+    if (!activeNextUrl) return;
+    copyText(activeNextUrl, function () {
+      showToast('📋 Đã sao chép link lượt tiếp theo!');
+    });
+  };
+
+  if (rawKey) {
+    activeKey = rawKey;
+    var isBonus = rawKey.toUpperCase().indexOf('B15H-') === 0 || rawKey.toUpperCase().indexOf('B1H-') === 0;
+    document.getElementById('view-key').classList.remove('hidden');
+    document.getElementById('key-value').textContent = rawKey;
+
+    var badge = document.getElementById('key-badge');
+    var kTitle = document.getElementById('key-title');
+    var kSub = document.getElementById('key-sub');
+    var kBox = document.getElementById('key-box');
+    var btnCopy = document.getElementById('btn-copy-key');
+    var btnApp = document.getElementById('btn-open-app');
+
+    if (isBonus) {
+      badge.className = 'badge bonus';
+      badge.textContent = '⚡ Mã Cộng Thêm +15 Giờ';
+      kTitle.textContent = 'Hoàn tất 10 link! Nhận mã +15 Giờ';
+      kSub.innerHTML = 'Dán mã <strong>+15 giờ</strong> này vào mục <strong>Cộng thời gian (+15h)</strong> trong app ThZeFoy Team để cộng dồn ngay!';
+      kBox.classList.add('bonus-mode');
+      btnCopy.className = 'btn gold';
+    } else {
+      badge.className = 'badge vip';
+      badge.textContent = '👑 Key VIP ThZeFoy Team';
+      kTitle.textContent = 'Nhận Key kích hoạt thành công!';
+    }
+    btnApp.href = 'thzefoy://key?code=' + encodeURIComponent(rawKey);
+    launchConfetti();
+  } else if (nextUrl && /^https?:\/\//i.test(nextUrl)) {
+    activeNextUrl = nextUrl;
+    var total = totalRaw > 0 ? Math.min(30, totalRaw) : 10;
+    var step = stepRaw > 0 ? Math.min(total, stepRaw) : 1;
+    var pct = Math.min(99, Math.round((step / total) * 100));
+
+    document.getElementById('view-step').classList.remove('hidden');
+    document.getElementById('step-title').textContent = 'Đã vượt xong lượt ' + step + ' / ' + total;
+    document.getElementById('step-sub').innerHTML =
+      'Còn <strong>' + Math.max(1, total - step) + ' lượt nữa</strong> là nhận ngay mã Key VIP! Bấm nút bên dưới để tiếp tục ngay.';
+    document.getElementById('prog-step').textContent = step + ' / ' + total + ' lượt';
+    document.getElementById('prog-pct').textContent = pct + '%';
+
+    var dotsEl = document.getElementById('step-dots');
+    dotsEl.innerHTML = '';
+    for (var i = 1; i <= total; i++) {
+      var d = document.createElement('div');
+      d.className = 'dot' + (i <= step ? ' done' : (i === step + 1 ? ' next' : ''));
+      d.textContent = i <= step ? '✓' : String(i);
+      dotsEl.appendChild(d);
+    }
+
+    var btnNext = document.getElementById('btn-next-link');
+    btnNext.href = nextUrl;
+    btnNext.textContent = '🚀 TIẾP TỤC VƯỢT LƯỢT ' + Math.min(total, step + 1) + ' / ' + total;
+
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        document.getElementById('bar-fill').style.width = pct + '%';
+      }, 120);
+    });
+  } else {
+    document.getElementById('view-home').classList.remove('hidden');
+  }
+
+  function launchConfetti() {
+    var cv = document.getElementById('confetti');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var w = cv.width = window.innerWidth;
+    var h = cv.height = window.innerHeight;
+    var colors = ['#10B981', '#38BDF8', '#F59E0B', '#A855F7', '#F43F5E', '#FFFFFF'];
+    var parts = [];
+    for (var i = 0; i < 65; i++) {
+      parts.push({
+        x: Math.random() * w,
+        y: -20 - Math.random() * h * 0.4,
+        r: 4 + Math.random() * 5,
+        dx: (Math.random() - 0.5) * 3.2,
+        dy: 2.4 + Math.random() * 3.5,
+        rot: Math.random() * Math.PI * 2,
+        dr: (Math.random() - 0.5) * 0.2,
+        c: colors[i % colors.length],
+        life: 1
+      });
+    }
+    var frames = 0;
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      frames++;
+      var alive = false;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.x += p.dx;
+        p.y += p.dy;
+        p.rot += p.dr;
+        if (frames > 95) p.life -= 0.02;
+        if (p.life > 0 && p.y < h + 20) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r);
+          ctx.restore();
+        }
+      }
+      if (alive && frames < 180) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, w, h);
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>
